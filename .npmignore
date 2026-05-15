@@ -1,0 +1,5 @@
+docs/
+.env
+.npmrc
+.DS_Store
+*.log
