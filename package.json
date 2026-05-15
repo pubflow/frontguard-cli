@@ -23,6 +23,24 @@
     "@types/node": "^24.0.0",
     "tsx": "^4.20.0",
     "typescript": "^5.8.0"
-  }
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pubflow/frontguard-cli.git"
+  },
+  "keywords": [
+    "Frontend-security",
+    "Client-side-security",
+    "cybersecurity"
+  ],
+  "author": "Pubflow, Inc.",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pubflow/frontguard-cli/issues"
+  },
+  "homepage": "https://github.com/pubflow/frontguard-cli#readme"
 }
-
