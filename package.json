@@ -1,7 +1,6 @@
 {
   "name": "frontguard",
   "version": "0.1.0",
-  "private": true,
   "description": "Frontguard by Pubflow CLI for client-side security audits.",
   "type": "module",
   "bin": {
