@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app.ts"],
+  "sourcesContent": ["const secret = 'example source content';"],
+  "mappings": ""
+}
+
