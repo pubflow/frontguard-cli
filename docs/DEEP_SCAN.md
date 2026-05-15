@@ -4,6 +4,14 @@
 
 It is designed for situations where a static build or simple URL scan is not enough because the interesting security evidence appears only after using the app.
 
+If you prefer a guided flow, run:
+
+```bash
+frontguard start
+```
+
+Then choose `Deep active scan`.
+
 ## Flow
 
 ```bash
@@ -58,4 +66,3 @@ For best results:
 - Exercise important flows such as dashboard load, billing, team invites, settings, and logout.
 - Prefer test/staging environments for flows that mutate data.
 - Export a copy-friendly report for review.
-

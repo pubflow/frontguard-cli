@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import { Command } from "commander";
 import pc from "picocolors";
 import { runScan } from "./commands/runScan.js";
+import { startInteractiveScan } from "./commands/start.js";
 import { jsonReport, markdownReport, sarifReport, textReport } from "./reporters/format.js";
 import type { ScanResult } from "./core/types.js";
 import type { Severity } from "./core/types.js";
@@ -30,8 +31,15 @@ function addOutputOptions(command: Command): Command {
 
 program
   .name("frontguard")
+  .alias("fguard")
   .description("Frontguard by Pubflow CLI for client-side security audits.")
   .version("0.1.0");
+
+program
+  .command("start")
+  .alias("wizard")
+  .description("start a friendly guided scan wizard")
+  .action(() => startInteractiveScan().catch(handleError));
 
 addOutputOptions(program.command("scan <target>").description("scan a directory, frontend build, URL, or localhost app"))
   .action((target, options) => runScan(target, "scan", options).catch(handleError));

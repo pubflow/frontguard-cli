@@ -2,6 +2,14 @@
 
 Frontguard supports multiple output styles.
 
+If you are not sure which one to pick, run the guided wizard:
+
+```bash
+frontguard start
+```
+
+It explains each output option before running the scan.
+
 ## Human Text
 
 Default terminal output:

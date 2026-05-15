@@ -7,6 +7,8 @@ It includes the same defensive platform-aware direction as the extension: WordPr
 ## Commands
 
 ```bash
+frontguard start
+fguard start
 frontguard scan ./dist
 frontguard scan http://localhost:3000
 frontguard scan-har ./session.har
@@ -15,6 +17,8 @@ frontguard report report.json --markdown
 frontguard rules list
 frontguard init
 ```
+
+`frontguard start` opens a friendly guided wizard for normal scans, deep active scans, HAR files, saved reports, output formats, third-party evidence, and CI behavior.
 
 ## Deep Scan
 

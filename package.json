@@ -1,10 +1,11 @@
 {
   "name": "frontguard-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Frontguard by Pubflow CLI for client-side security audits.",
   "type": "module",
   "bin": {
-    "frontguard": "./dist/index.js"
+    "frontguard": "./dist/index.js",
+    "fguard": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc",
