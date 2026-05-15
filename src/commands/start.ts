@@ -2,14 +2,12 @@ import fs from "node:fs/promises";
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import pc from "picocolors";
-import type { ScanResult, Severity } from "../core/types.js";
+import type { ScanResult } from "../core/types.js";
 import { runScan, type OutputOptions } from "./runScan.js";
 import { jsonReport, markdownReport, sarifReport, textReport } from "../reporters/format.js";
 
 type ScanModeChoice = "scan" | "deep" | "har" | "report";
 type OutputChoice = "text" | "copy" | "markdown-file" | "json-file" | "sarif-file";
-
-const failOnSeverities = ["critical", "high", "medium", "low", "info"] as const;
 
 function cleanInput(value: string): string {
   return value.trim().replace(/^["']|["']$/g, "");
@@ -19,6 +17,14 @@ async function ask(rl: ReturnType<typeof createInterface>, question: string, def
   const suffix = defaultValue ? pc.dim(` (${defaultValue})`) : "";
   const answer = cleanInput(await rl.question(`${question}${suffix}: `));
   return answer || defaultValue || "";
+}
+
+async function askRequired(rl: ReturnType<typeof createInterface>, question: string): Promise<string> {
+  while (true) {
+    const answer = await ask(rl, question);
+    if (answer) return answer;
+    output.write(`${pc.yellow("Please enter a value so Frontguard scans the right target.")}\n`);
+  }
 }
 
 async function choose<T extends string>(
@@ -125,9 +131,9 @@ export async function startInteractiveScan(): Promise<void> {
     const target =
       mode === "deep"
         ? await ask(rl, "Paste the localhost/staging URL to open", "http://localhost:3000")
-        : mode === "har"
-          ? await ask(rl, "Path to your HAR file", "./session.har")
-          : await ask(rl, "Paste a folder, build path, URL, or localhost address", "./dist");
+      : mode === "har"
+          ? await askRequired(rl, "Path to your HAR file")
+          : await askRequired(rl, "Paste a folder, build path, URL, or localhost address");
 
     const includeThirdParty =
       mode !== "har" &&
@@ -138,26 +144,10 @@ export async function startInteractiveScan(): Promise<void> {
       ));
 
     const headless = mode === "deep" ? await confirm(rl, "Run the browser headless?", false) : false;
-    const ci = await confirm(rl, "Use CI exit-code behavior?", false);
-    const failOn = ci
-      ? ((await choose(
-          rl,
-          "Fail CI on severity",
-          failOnSeverities.map((value) => ({
-            value,
-            label: value,
-            hint: `Exit with code 1 when ${value} or higher findings are present.`
-          })),
-          "high"
-        )) as Severity)
-      : undefined;
-
     const options: OutputOptions = {
       ...outputOptionsFor(outputChoice, outputPath),
       includeThirdParty,
-      headless,
-      ci,
-      failOn
+      headless
     };
 
     const command =

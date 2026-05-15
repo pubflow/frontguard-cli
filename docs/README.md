@@ -58,7 +58,6 @@ The wizard asks:
 - What target to use: folder, build output, URL, localhost URL, HAR path, or report path.
 - How to output results: terminal text, copy-friendly Markdown, Markdown file, JSON file, or SARIF file.
 - Whether to include third-party evidence.
-- Whether to use CI exit-code behavior.
 
 This is best for non-technical users or anyone who does not want to memorize commands.
 

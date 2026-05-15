@@ -24,7 +24,6 @@ It asks for:
 - The folder, URL, localhost address, HAR file, or report file
 - The output style
 - Whether to include third-party evidence
-- Whether to use CI exit-code behavior
 
 Example flow:
 

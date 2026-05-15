@@ -266,7 +266,7 @@ function scanPublicConfig(text: string, location: string): Finding[] {
     }));
   }
 
-  if (/(auth0\.com|AUTH0_DOMAIN|VITE_AUTH0|NEXT_PUBLIC_AUTH0|COGNITO|amazoncognito|APPWRITE|VITE_APPWRITE|NEXT_PUBLIC_APPWRITE|NEXT_PUBLIC_SANITY|VITE_SANITY|SANITY_PROJECT_ID|SANITY_DATASET|CONTENTFUL_SPACE_ID|CONTENTFUL_DELIVERY_TOKEN|VITE_CONTENTFUL|NEXT_PUBLIC_CONTENTFUL|ctfassets\.net)/i.test(text)) {
+  if (/(auth0\.com|AUTH0_DOMAIN|VITE_AUTH0|NEXT_PUBLIC_AUTH0|cognito-idp|amazoncognito|COGNITO_(?:USER_POOL|CLIENT|REGION)|USER_POOL_ID|APPWRITE_ENDPOINT|VITE_APPWRITE|NEXT_PUBLIC_APPWRITE|NEXT_PUBLIC_SANITY|VITE_SANITY|SANITY_PROJECT_ID|SANITY_DATASET|CONTENTFUL_SPACE_ID|CONTENTFUL_DELIVERY_TOKEN|VITE_CONTENTFUL|NEXT_PUBLIC_CONTENTFUL|ctfassets\.net)/i.test(text)) {
     findings.push(finding({
       id: `config.auth_baas_public:${location}`,
       title: "Auth/BaaS public configuration detected",
@@ -443,7 +443,7 @@ function scanPlatforms(context: ScanContext): Finding[] {
     { id: "platform.bubble.detected", title: "Bubble app detected", category: "platform", pattern: /bubble\.io|bubbleapps\.io|cdn\.bubble\.io|app\.bubble\.io|\/api\/1\.1\/wf\//i, recommendation: "Review Bubble privacy rules, API workflows, and client-visible data fields." },
     { id: "platform.ghost.detected", title: "Ghost detected", category: "cms", pattern: /ghost\/api\/content|ghost-content-api|\/ghost\/|ghost\.org/i, recommendation: "Content API keys can be public for public content, but Admin API keys must remain server-side." },
     { id: "platform.magento.detected", title: "Magento / Adobe Commerce detected", category: "commerce", pattern: /Magento_|\/static\/frontend\/|\/pub\/static\/|requirejs-config\.js|customer-data|\/rest\/V1\/|checkoutConfig/i, recommendation: "Review checkout config, customer-data endpoints, GraphQL/REST exposure, and payment/cart authority." },
-    { id: "platform.prestashop.detected", title: "PrestaShop detected", category: "commerce", pattern: /prestashop|prestashop\.urls|static_token|\/modules\/|\/themes\//i, recommendation: "Review module/theme inventory and cart/order/customer flows. A visible static_token can be expected and is not a backend secret by itself." },
+    { id: "platform.prestashop.detected", title: "PrestaShop detected", category: "commerce", pattern: /\b(?:window\.)?prestashop\s*[.=]|prestashop\.urls|prestashop_static_token|\/modules\/[^"'\s<>]*prestashop|\/themes\/[^"'\s<>]*prestashop/i, recommendation: "Review module/theme inventory and cart/order/customer flows. A visible static_token can be expected and is not a backend secret by itself." },
     { id: "platform.opencart.detected", title: "OpenCart detected", category: "commerce", pattern: /index\.php\?route=|\/catalog\/view\/theme\/|\/catalog\/view\/javascript\/|common\/cart|checkout\/checkout/i, recommendation: "Review route/action exposure, cart and checkout fields, and admin authentication hardening." }
   ];
 
